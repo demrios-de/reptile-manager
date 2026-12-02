@@ -265,7 +265,7 @@ async function downloadPNG() {
   const off = document.createElement('canvas')
   await draw(off, cfg.value.export_dpi)
   const a = document.createElement('a')
-  a.download = `${animal.value.name.replace(/\s+/g, '_')}_schild.png`
+  a.download = `${animal.value.name.replace(/\s+/g, '_')}_label.png`
   a.href = off.toDataURL('image/png')
   a.click()
 }
