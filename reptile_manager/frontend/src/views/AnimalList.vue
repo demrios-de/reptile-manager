@@ -61,7 +61,7 @@ async function deleteAnimal(id) {
   <div>
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-      <h1 class="text-2xl font-bold text-slate-200">Tiere</h1>
+      <h1 class="text-2xl font-bold text-slate-200">{{ t('animal.title') }}</h1>
       <div class="flex gap-3">
         <label class="flex items-center gap-2 text-sm text-slate-400 cursor-pointer">
           <input type="checkbox" v-model="showInactive" class="w-4 h-4" />
@@ -74,17 +74,19 @@ async function deleteAnimal(id) {
     </div>
 
     <!-- Search -->
-    <div class="mb-6 flex flex-col sm:flex-row gap-3">
-      <input v-model="search" type="search" placeholder="Suche nach Name, Art, Morph…" class="flex-1" />
-      <select v-if="groupList.length > 1 || (groupList.length && list.some(a => !a.group_id))"
-              v-model="groupFilter" class="sm:w-56">
-        <option value="all">👥 {{ t('access.all_groups') }}</option>
-        <option v-for="g in groupList" :key="g.id" :value="g.id">{{ g.name }}</option>
-        <option v-if="list.some(a => !a.group_id)" value="none">{{ t('access.unassigned') }}</option>
+    <div class="mb-4 flex flex-col sm:flex-row gap-2">
+      <input v-model="search" type="search" :placeholder="$t('animals.search_placeholder')" class="flex-1" />
+      <select v-if="groupsList.length > 1 || (groupsList.length && list.some(a => !a.group_id))"
+              v-model="groupFilter" class="sm:w-48">
+        <option value="all">{{ $t('groups.all_groups') }}</option>
+        <option v-for="g in groupsList" :key="g.id" :value="g.id">{{ g.name }}</option>
+        <option v-if="list.some(a => !a.group_id)" value="none">{{ $t('groups.unassigned') }}</option>
       </select>
     </div>
 
-    <div v-if="loading" class="text-slate-500 text-center py-16">Lade…</div>
+    </div>
+
+    <div v-if="loading" class="text-slate-500 text-center py-16">{{ t('common.loading') }}</div>
 
     <div v-else-if="!filtered.length" class="text-center py-16 text-slate-500">
       <div class="text-4xl mb-3">🦎</div>
@@ -118,18 +120,18 @@ async function deleteAnimal(id) {
             <span v-if="a.group_name" class="badge-blue mt-1 max-w-full truncate">👥 {{ a.group_name }}</span>
             <span v-else-if="groupList.length" class="badge-gray mt-1">{{ t('access.unassigned') }}</span>
           </div>
-          <span v-if="!a.is_active" class="badge-gray ml-2 flex-shrink-0">Inaktiv</span>
+          <span v-if="!a.is_active" class="badge-gray ml-2 flex-shrink-0">{{ t('status.inactive') }}</span>
         </div>
 
         <!-- Quick actions (on hover) -->
         <div class="flex gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity" @click.stop>
           <button class="btn-secondary btn-sm flex-1 text-xs" @click="router.push(`/animals/${a.id}/edit`)">
-            Bearbeiten
+            {{ t('common.edit') }}
           </button>
           <button class="btn-secondary btn-sm text-xs" @click="router.push(`/animals/${a.id}/tree`)"
-                  title="Stammbaum">🌳</button>
+                  :title="t('animal.tree')">🌳</button>
           <button class="btn-secondary btn-sm text-xs" @click="router.push(`/export?ids=${a.id}`)"
-                  title="Herkunftsnachweis">📜</button>
+                  :title="t('nav.herkunftsnachweis')">📜</button>
           <button class="btn-danger btn-sm text-xs" @click="deleteAnimal(a.id)">
             🗑
           </button>
