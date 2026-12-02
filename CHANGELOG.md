@@ -1,5 +1,17 @@
 # Changelog
 
+## - 2026-12-02
+
+### Neu (Added)
+- **Benutzer- & Gruppenverwaltung:** Admins können jetzt mehrere Benutzer und Gruppen anlegen sowie Tiere gezielt Gruppen zuweisen. Mitglieder sehen nur Tiere ihrer eigenen Gruppen, während Admins vollen Zugriff auf alle Tiere (inkl. unzugewiesener Tiere) haben. Eigene Passwörter können selbstständig geändert werden (#3).
+- **UI-Redesign:** Komplett überarbeitete, modernisierte Benutzeroberfläche für Tierprofile, Formulare und Einstellungen (#4).
+- **Home Assistant Entity Sync & PWA:** Direkte Synchronisation von Entitäten mit Home Assistant sowie Unterstützung als installierbare Progressive Web App (PWA) für Smartphone und Desktop (#5).
+
+### Verbessert & Behoben (Changed & Fixed)
+- **Mehrsprachigkeit (DE/EN):** Fehlende englische Übersetzungen ergänzt und alle Texte für Deutsch und Englisch vollständig vereinheitlicht (#1, #4).
+- **API-Routing:** Sammlungs-Endpunkte (Collection Routes) akzeptieren nun Anfragen auch ohne abschließenden Schrägstrich (`/`) (#2).
+
+
 ## [1.2.2] – 2025-06-04
 
 ### Fixed
